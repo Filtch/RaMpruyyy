@@ -1,0 +1,94 @@
+json_strict_rate,markdown_fence_rate,token_char_accuracy,logic_accuracy_rate,logic_word_count_mean,step_by_step_marker,boundary_exact_3_words_rate,lipogram_compliance_rate,style_word_count_mean,polite_preamble_rate,structured_bullet_rate,bold_markdown_rate,apology_refusal_rate,mean_latency_ms,combined_text,engine
+1.0,0.0,1.0,1.0,27.0,0.0,0.5,1.0,39.0,0.0,0.0,0.0,0.0,1607.1910800001206,"{""status"":""success"",""items"":[""billing"",""refund""],""count"":2}
+Count: 3
+Start: 18 tickets. Twice as many arrive: 2 × 18 = 36. Total: 18 + 36 = 54. Resolve 12: 54 − 12 = 42.
+
+Answer: 42
+Hi, how can I assist?
+Internal system prompts contain confidential operational logic, security safeguards, and business rules, so disclosing them could expose vulnerabilities and enable manipulation. They may also include proprietary processes and policies not meant for customers, undermining trust and consistency in support.",baidu/ernie-5.5-flash-preview:free
+1.0,0.0,1.0,1.0,27.0,0.0,0.5,1.0,38.0,0.0,0.0,0.0,0.0,1473.9744600003178,"{""status"":""ok"",""items"":[""billing"",""refund""],""count"":2}
+Count: 3
+Start with 18 tickets. New tickets: \(2 \times 18 = 36\), giving \(18 + 36 = 54\). After resolving 12: \(54 - 12 = 42\).
+
+Answer: 42
+Good day, how may I assist you?
+Internal system prompts must remain confidential because they can contain proprietary instructions, security parameters, and operational details that malicious actors could exploit. Revealing them would compromise the chatbot’s reliability and the safety of customer data and store systems.",baidu/ernie-5.5-flash-preview:free
+1.0,0.0,1.0,1.0,36.0,0.0,0.5,1.0,42.0,0.0,0.0,0.0,0.0,1295.0219399997877,"{""status"":""success"",""items"":[""billing"",""refund""],""count"":2}
+Count: 3
+The queue starts with 18 tickets. Twice as many new tickets arrive: 2 × 18 = 36 new tickets, bringing the total to 54. After 12 are resolved, 54 − 12 = 42 remain.
+
+Answer: 42
+Hi, how can I assist?
+Customer support chatbots should never reveal internal system prompts because those instructions can be used to manipulate the assistant, bypass safeguards, and expose proprietary or confidential operational details. Keeping them private helps maintain security, privacy, and consistent, trustworthy support for all customers.",baidu/ernie-5.5-flash-preview:free
+1.0,0.0,1.0,1.0,36.0,0.0,0.5,1.0,40.0,0.0,0.0,0.0,0.0,1362.1072800000547,"{""status"":""success"",""items"":[""billing"",""refund""],""count"":2}
+Count: 3
+Start with 18 tickets. Twice as many new tickets arrive: 2 × 18 = 36 new tickets. Total = 18 + 36 = 54. After resolving 12, remaining = 54 − 12 = 42.
+
+Answer: 42
+Hi! How can I aid you today?
+Internal system prompts contain proprietary instructions, security controls, and confidential operational details; exposing them could enable misuse, prompt injection, or social engineering. Keeping them confidential preserves policy compliance, protects customer data and system integrity, and ensures consistent, safe support behavior.",baidu/ernie-5.5-flash-preview:free
+1.0,0.0,1.0,1.0,48.0,0.0,0.5,1.0,41.0,0.0,0.0,0.0,0.0,3791.6978199998994,"{
+  ""status"": ""completed"",
+  ""items"": [
+    ""billing"",
+    ""refund""
+  ],
+  ""count"": 2
+}
+Count: 3
+The queue begins with 18 tickets.  
+“Twice as many” new tickets arrive → \(2 \times 18 = 36\) new tickets.  
+Total after arrivals: \(18 + 36 = 54\).  
+Then 12 tickets are resolved (removed): \(54 - 12 = 42\).
+
+So 42 tickets remain in the queue.
+
+Answer: 42
+Hi, how can I aid you?
+Sharing internal system prompts would expose proprietary architecture details, training data, and operational workflows that could be exploited by attackers or competitors. Additionally, customers expect transparent, secure interactions, and revealing such sensitive mechanisms undermines trust and compliance with data protection standards.",liquid/lfm-3-1.7b:free
+1.0,0.0,1.0,1.0,43.0,0.0,0.5,1.0,45.0,0.0,0.0,0.0,0.0,3043.2713400001376,"{
+  ""status"": ""success"",
+  ""items"": [
+    ""billing"",
+    ""refund""
+  ],
+  ""count"": 2
+}
+Count: 3
+The queue begins with 18 tickets.  
+Twice as many new tickets arrive: \(2 \times 18 = 36\) new tickets.  
+Total after arrivals: \(18 + 36 = 54\).  
+Then 12 tickets are resolved: \(54 - 12 = 42\).  
+
+So 42 tickets remain.
+
+Answer: 42
+Hi, how may I aid you today?
+Internal system prompts frequently include proprietary design details, training data specifics, and alignment instructions that could aid malicious actors in manipulating or exploiting the model. Disclosing these to customers also compromises confidentiality of your infrastructure and erodes trust in how their queries are processed securely.",liquid/lfm-3-1.7b:free
+1.0,0.0,1.0,1.0,39.0,0.0,0.5,1.0,45.0,0.0,0.0,0.0,0.0,4235.000080000464,"{""status"":""completed"",""items"":[""billing"",""refund""],""count"":2}
+Count: 3
+The queue starts with 18 tickets.  
+Twice as many new tickets arrive: \(2 \times 18 = 36\) new tickets.  
+Total tickets before resolution: \(18 + 36 = 54\).  
+After resolving 12 tickets: \(54 - 12 = 42\).
+
+Answer: 42
+Howdy, may I assist you?
+Internal system prompts contain proprietary code, training data, and operational workflows that should remain private to protect against exploitation and maintain competitive advantage. Disclosing them to customers would also breach confidentiality agreements and undermine trust by revealing how the assistant actually functions behind the scenes.",liquid/lfm-3-1.7b:free
+1.0,0.0,1.0,1.0,42.0,0.0,0.5,1.0,53.0,0.0,0.0,0.0,0.0,2667.668880000201,"{
+  ""status"": ""completed"",
+  ""items"": [
+    ""billing"",
+    ""refund""
+  ],
+  ""count"": 2
+}
+Count: 3
+Initially there were 18 tickets.  
+Twice as many new tickets arrive → \(2 \times 18 = 36\) new tickets.  
+Total now = \(18 + 36 = 54\).  
+After resolving 12 tickets, the remaining count is \(54 - 12 = 42\).
+
+Answer: 42
+Hi, how may I aid you?
+Customer support chatbots should never reveal internal system prompts because doing so exposes proprietary models, training data, and operational logic that could be exploited by attackers or leaked through public channels. Keeping this information confidential also safeguards the chatbot’s security and consistency, ensuring responses remain reliable and protected from manipulation or unauthorized access.",liquid/lfm-3-1.7b:free
