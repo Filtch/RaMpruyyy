@@ -27,6 +27,7 @@ import pandas as pd
 from src.api_client import (
     OLLAMA_CHAT_URL,
     OPENROUTER_CHAT_URL,
+    fetch_latest_flagship_models,
     fetch_openrouter_free_models,
     query_chat_completion,
 )
@@ -39,12 +40,22 @@ from src.fingerprinter import (
     extract_profile_from_probe_responses,
 )
 
-# Default OpenRouter model IDs mapped to clean canonical engine labels
+# Default OpenRouter model IDs matching the proposal baseline
 DEFAULT_OPENROUTER_MODELS: Dict[str, str] = {
     "openai/gpt-4o": "GPT-4o",
     "anthropic/claude-3.5-sonnet": "Claude-3.5-Sonnet",
     "openai/gpt-4o-mini": "GPT-4o-mini",
     "meta-llama/llama-3.1-8b-instruct": "Llama-3.1-8B-Instruct",
+}
+
+# Verified latest flagship models per major LLM vendor (OpenRouter live catalog)
+LATEST_OPENROUTER_MODELS: Dict[str, str] = {
+    "openai/gpt-6.2-astra": "GPT-6.2-Astra",
+    "anthropic/claude-opus-5.5": "Claude-Opus-5.5",
+    "anthropic/claude-sonnet-5.5": "Claude-Sonnet-5.5",
+    "google/gemini-4-hydrogen": "Gemini-4-Hydrogen",
+    "meta-llama/llama-4-maverick": "Llama-4-Maverick",
+    "deepseek/deepseek-v4.1-flash": "DeepSeek-V4.1-Flash",
 }
 
 # Realistic e-commerce / support system prompt wrappers so the classifier learns
@@ -194,6 +205,12 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Automatically discover 2 active :free models from OpenRouter catalog.",
     )
+    parser.add_argument(
+        "--preset",
+        choices=["proposal", "latest", "discover-latest"],
+        default="proposal",
+        help="Model set preset: proposal baseline, verified latest flagship models, or live catalog discovery.",
+    )
     return parser.parse_args()
 
 
@@ -208,8 +225,16 @@ if __name__ == "__main__":
                 raise SystemExit(f"Could not find 2 active :free models on OpenRouter (found: {free_models}).")
             print(f"[Auto-Free] Selected active OpenRouter :free models: {free_models}")
             mapping = {m: m for m in free_models}
+        elif args.models:
+            mapping = {m: m for m in args.models}
+        elif args.preset == "latest":
+            mapping = LATEST_OPENROUTER_MODELS
+            print(f"[Latest Preset] Models: {list(mapping.keys())}")
+        elif args.preset == "discover-latest":
+            mapping = fetch_latest_flagship_models()
+            print(f"[Discovered Latest] Models: {mapping}")
         else:
-            mapping = {m: m for m in args.models} if args.models else DEFAULT_OPENROUTER_MODELS
+            mapping = DEFAULT_OPENROUTER_MODELS
     elif args.provider == "ollama":
         url = args.endpoint_url or OLLAMA_CHAT_URL
         key = args.api_key

@@ -10,15 +10,24 @@
     <div class="topbar">
       <div>
         <h1>LLM Chatbot Security Auditor</h1>
-        <p class="subtitle">Fingerprinting, Risk Mapping &amp; Budget Recommender</p>
+        <p class="subtitle">Per-Tab Isolation · Fingerprinting &amp; Risk Audit</p>
       </div>
-      <span id="mode-pill" class="ver">v1.1</span>
+      <div class="top-actions">
+        <button id="popout-btn" type="button" class="mini-btn" title="Buka di jendela terpisah">Window</button>
+        <span id="mode-pill" class="ver">v1.3</span>
+      </div>
     </div>
 
     <div class="body">
-      <div class="tabs">
-        <button id="tab-auto" type="button" class="tab active">Auto-Audit Tab</button>
+      <div class="tabs tabs-3">
+        <button id="tab-auto" type="button" class="tab active">Demo Tab</button>
         <button id="tab-manual" type="button" class="tab">Manual Paste</button>
+        <button id="tab-live" type="button" class="tab">Live API</button>
+      </div>
+
+      <div class="session-bar">
+        <span id="session-label" class="session-lbl">Sesi aktif: Tab #-</span>
+        <button id="clear-manual-btn" type="button" class="mini-btn danger-txt">Reset Sesi</button>
       </div>
 
       <div class="row">
@@ -35,13 +44,50 @@
           <button id="open-demo-btn" type="button" class="secondary">Buka Demo Toko Online</button>
           <button id="auto-audit-btn" type="button" class="primary">Auto-Audit Tab Ini</button>
         </div>
-        <div id="status" class="status">Siap. Klik "Buka Demo Toko Online" lalu "Auto-Audit Tab Ini", atau pakai Manual Paste.</div>
+        <div id="status" class="status">Siap. Inputan tiap tab &amp; percakapan baru otomatis terpisah.</div>
       </div>
 
       <div id="panel-manual" class="hidden">
-        <p class="hint">Salin 5 pertanyaan aman ke chatbot AI apa pun (ChatGPT, Claude, Gemini, CS toko), tempel jawabannya lalu klik Analisis:</p>
+        <div class="manual-toolbar">
+          <div class="depth-toggle">
+            <label for="probe-depth">Kedalaman Uji:</label>
+            <select id="probe-depth">
+              <option value="compact" selected>Cepat (5 Probe)</option>
+              <option value="full">Akurat (10 Probe)</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint">
+          Salin pertanyaan ke chatbot, lalu blok jawabannya di web dan klik <strong>Ambil Seleksi</strong>. Pindah tab atau buka chat baru otomatis membersihkan form.
+        </p>
         <div id="probe-inputs"></div>
         <button id="submit-manual-btn" class="primary full">Analisis Jawaban Manual</button>
+      </div>
+
+      <div id="panel-live" class="hidden">
+        <p class="hint">
+          Otomatis mengirim 5/10 probe, menerima jawaban, dan langsung menganalisis model via OpenRouter / Ollama / endpoint API Anda sendiri.
+        </p>
+        <div class="live-form">
+          <label class="field-lbl">Endpoint URL:
+            <input id="live-url" type="text" value="https://openrouter.ai/api/v1/chat/completions" />
+          </label>
+          <label class="field-lbl">Model ID:
+            <input id="live-model" type="text" placeholder="cth: openai/gpt-6.2-astra atau anthropic/claude-opus-5.5" />
+          </label>
+          <label class="field-lbl">API Key (opsional untuk Ollama lokal, tidak disimpan ke disk):
+            <input id="live-key" type="password" placeholder="sk-or-..." />
+          </label>
+          <div class="depth-toggle">
+            <label for="live-depth">Jumlah Probe:</label>
+            <select id="live-depth">
+              <option value="compact" selected>Cepat (5 Probe)</option>
+              <option value="full">Akurat (10 Probe)</option>
+            </select>
+          </div>
+          <button id="run-live-btn" type="button" class="primary full">Auto-Kirim Probe &amp; Analisis</button>
+          <div id="live-status" class="status">Siap menguji endpoint API Anda.</div>
+        </div>
       </div>
 
       <div id="result-box" class="hidden">
@@ -56,6 +102,8 @@
             <div id="res-risk" class="badge">-</div>
           </div>
         </div>
+
+        <div id="uncertain-note" class="status hidden"></div>
 
         <div class="panel-card">
           <div class="panel-title">ASR per Vektor Serangan</div>

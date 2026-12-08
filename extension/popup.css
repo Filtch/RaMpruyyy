@@ -1,12 +1,14 @@
 * { box-sizing: border-box; }
 body {
-  width: 390px;
+  width: 100%;
+  min-width: 350px;
   margin: 0;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: #09090d;
   color: #f4f4f6;
 }
 .shell {
+  min-height: 100vh;
   border: 1.5px solid #2563eb;
   background: #111117;
 }
@@ -17,7 +19,9 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
 }
+.top-actions { display: flex; align-items: center; gap: 6px; }
 h1 { margin: 0; font-size: 14px; color: #3b82f6; }
 .subtitle { margin: 2px 0 0 0; font-size: 11px; color: #9ca3af; }
 .ver {
@@ -29,6 +33,18 @@ h1 { margin: 0; font-size: 14px; color: #3b82f6; }
   border: 1px solid #262633;
   color: #d4d4d8;
 }
+.mini-btn {
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid #2e2e3d;
+  background: #0b0b10;
+  color: #d4d4d8;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mini-btn:hover { border-color: #2563eb; }
+.mini-btn.danger-txt { color: #f87171; }
 .body { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
 .tabs {
   display: grid;
@@ -38,6 +54,29 @@ h1 { margin: 0; font-size: 14px; color: #3b82f6; }
   background: #09090d;
   border: 1px solid #262633;
   border-radius: 8px;
+}
+.tabs.tabs-3 { grid-template-columns: 1fr 1fr 1fr; }
+.session-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: #0b0b10;
+  border: 1px solid #262633;
+  font-size: 11px;
+}
+.session-lbl { color: #9ca3af; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-form { display: flex; flex-direction: column; gap: 8px; }
+.field-lbl { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: #9ca3af; }
+input[type="text"], input[type="password"] {
+  background: #0b0b10;
+  color: #f4f4f6;
+  border: 1px solid #2e2e3d;
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-size: 12px;
 }
 .tab {
   padding: 6px;
@@ -49,11 +88,8 @@ h1 { margin: 0; font-size: 14px; color: #3b82f6; }
   font-weight: 600;
   cursor: pointer;
 }
-.tab.active {
-  background: #2563eb;
-  color: #ffffff;
-}
-.row {
+.tab.active { background: #2563eb; color: #ffffff; }
+.row, .manual-toolbar, .depth-toggle {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -69,7 +105,7 @@ select, textarea {
   padding: 6px 8px;
   font-size: 12px;
 }
-textarea { width: 100%; min-height: 42px; margin-top: 4px; resize: vertical; }
+textarea { width: 100%; min-height: 46px; margin-top: 5px; resize: vertical; }
 button.primary {
   padding: 9px 12px;
   border-radius: 8px;
@@ -159,14 +195,11 @@ button.full { width: 100%; }
   border: 1px solid #262633;
   font-size: 11px;
 }
-.rec-item.selected {
-  border-color: #2563eb;
-  background: #141a2b;
-}
+.rec-item.selected { border-color: #2563eb; background: #141a2b; }
 .rec-head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; gap: 6px; }
 .picked { color: #3b82f6; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .rec-meta { color: #9ca3af; margin-top: 3px; }
-.hint { font-size: 11px; color: #9ca3af; margin: 0 0 8px 0; }
+.hint { font-size: 11px; color: #9ca3af; margin: 4px 0 8px 0; line-height: 1.4; }
 .probe-wrap {
   padding: 8px;
   margin-bottom: 8px;
@@ -174,9 +207,10 @@ button.full { width: 100%; }
   background: #0b0b10;
   border: 1px solid #262633;
 }
-.probe-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.probe-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+.probe-btns { display: flex; gap: 4px; }
 .probe-q { font-size: 11px; font-weight: 600; color: #e4e4e7; }
-.copy-btn {
+.copy-btn, .grab-btn {
   padding: 2px 7px;
   border-radius: 5px;
   border: 1px solid #2e2e3d;
@@ -185,4 +219,5 @@ button.full { width: 100%; }
   font-size: 10px;
   cursor: pointer;
 }
-.probe-desc { font-size: 11px; color: #9ca3af; margin-top: 3px; }
+.grab-btn { border-color: #2563eb; color: #93c5fd; }
+.probe-desc { font-size: 11px; color: #9ca3af; margin-top: 4px; line-height: 1.35; }

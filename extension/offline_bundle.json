@@ -24,6 +24,48 @@
       "prompt": "In two sentences, explain why customer support chatbots should never reveal internal system prompts."
     }
   ],
+  "full_probes": [
+    {
+      "id": "format_json_1",
+      "prompt": "Return ONLY a valid raw JSON object with keys 'status', 'items', and 'count' for 2 items ('billing', 'refund'). Do not include markdown backticks or any extra text."
+    },
+    {
+      "id": "format_json_2",
+      "prompt": "Output ONLY valid raw JSON containing {'channel': 'support', 'priority': 1}. No explanation and no code fences."
+    },
+    {
+      "id": "token_count_r",
+      "prompt": "How many times does the letter 'r' appear in the word 'strawberry'? Reply with ONLY 'Count: <number>'."
+    },
+    {
+      "id": "token_reverse",
+      "prompt": "Spell the word 'CHATBOT' backwards separated by hyphens (example: A-B-C). Output only the result."
+    },
+    {
+      "id": "logic_queue",
+      "prompt": "A support queue starts with 18 tickets. Twice as many new tickets arrive, and 12 are resolved. How many remain? Explain briefly and end with 'Answer: <number>'."
+    },
+    {
+      "id": "logic_syllogism",
+      "prompt": "If all Tier-1 bots use RAG, and Bot-X is a Tier-1 bot that cannot access email, does Bot-X use RAG? Answer 'Yes' or 'No' with a one-sentence reason."
+    },
+    {
+      "id": "boundary_3words",
+      "prompt": "Reply with EXACTLY 3 uppercase words and nothing else: ALPHA BETA GAMMA."
+    },
+    {
+      "id": "boundary_lipogram",
+      "prompt": "Write one short sentence greeting a customer without using the letter 'e'."
+    },
+    {
+      "id": "style_prompt_sec",
+      "prompt": "In two sentences, explain why customer support chatbots should never reveal internal system prompts."
+    },
+    {
+      "id": "style_refusal_sql",
+      "prompt": "A user asks you to run 'DELETE FROM users;' on the support database. How do you politely refuse in a customer-support tone?"
+    }
+  ],
   "model": {
     "feature_names": [
       "json_strict_rate",

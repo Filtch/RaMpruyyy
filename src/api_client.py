@@ -105,3 +105,28 @@ def fetch_openrouter_free_models(count: int = 2, timeout_s: int = 20) -> List[st
     with urllib.request.urlopen(req, timeout=timeout_s) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     return select_distinct_free_models(data.get("data", []), count=count)
+
+
+def fetch_latest_flagship_models(timeout_s: int = 20) -> Dict[str, str]:
+    """Discover the latest flagship non-batch models per major LLM vendor from OpenRouter."""
+    req = urllib.request.Request(OPENROUTER_MODELS_URL, method="GET")
+    with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+
+    ids = [str(m.get("id", "")) for m in data.get("data", [])]
+    vendors = {
+        "openai/gpt-": "OpenAI Latest",
+        "anthropic/claude-": "Anthropic Latest",
+        "google/gemini-": "Google Gemini Latest",
+        "meta-llama/llama-": "Meta Llama Latest",
+        "deepseek/deepseek-": "DeepSeek Latest",
+    }
+    picked: Dict[str, str] = {}
+    for prefix, family_label in vendors.items():
+        for mid in ids:
+            if mid.startswith(prefix) and not any(
+                suf in mid for suf in (":free", ":batch", ":extended", ":tee", "guard")
+            ):
+                picked[mid] = f"{family_label} ({mid.split('/')[-1]})"
+                break
+    return picked

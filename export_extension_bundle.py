@@ -23,6 +23,7 @@ from src.dataset import build_curated_dataset, load_benign_dataset
 from src.fingerprinter import (
     COMPACT_PROBES,
     FEATURE_COLUMNS,
+    PROBING_PROMPTS,
     collect_probe_records,
     extract_profile_from_probe_responses,
 )
@@ -96,6 +97,7 @@ def export_bundle(out_path: Path = Path("extension/offline_bundle.json")) -> dic
         "standalone_macro_f1_sim": round(f1, 4),
         "confidence_threshold": 0.65,
         "compact_probes": [{"id": pid, "prompt": p} for pid, p in COMPACT_PROBES],
+        "full_probes": [{"id": pid, "prompt": p} for pid, p in PROBING_PROMPTS],
         "model": {
             "feature_names": STANDALONE_FEATURES,
             "scaler_mean": [round(float(v), 6) for v in scaler.mean_],

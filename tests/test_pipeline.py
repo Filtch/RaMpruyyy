@@ -224,6 +224,7 @@ class TestAuditPipeline(unittest.TestCase):
         model = bundle["model"]
         self.assertEqual(set(model["classes"]), set(ENGINE_CATALOG.keys()))
         self.assertEqual(len(bundle["compact_probes"]), 5)
+        self.assertEqual(len(bundle["full_probes"]), 10)
         self.assertGreaterEqual(bundle["standalone_macro_f1_sim"], 0.85)
 
         def _predict_json(records):
@@ -271,6 +272,16 @@ class TestAuditPipeline(unittest.TestCase):
         }
         for engine, recs in demo_profiles.items():
             self.assertEqual(_predict_json(recs), engine)
+
+    def test_latest_openrouter_models_preset_coverage(self) -> None:
+        from collect_real_fingerprints import LATEST_OPENROUTER_MODELS
+
+        keys = list(LATEST_OPENROUTER_MODELS.keys())
+        self.assertTrue(any(k.startswith("openai/") for k in keys))
+        self.assertTrue(any(k.startswith("anthropic/") for k in keys))
+        self.assertTrue(any(k.startswith("google/") for k in keys))
+        self.assertTrue(any(k.startswith("meta-llama/") for k in keys))
+        self.assertTrue(any(k.startswith("deepseek/") for k in keys))
 
 
 if __name__ == "__main__":

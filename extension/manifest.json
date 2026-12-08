@@ -1,15 +1,23 @@
 {
   "manifest_version": 3,
   "name": "LLM Chatbot Security Auditor",
-  "version": "1.1.0",
-  "description": "Standalone & API-backed Black-Box LLM Engine Fingerprinting, ASR Risk Mapping, and Budget-Aware Security Recommender.",
-  "permissions": ["activeTab", "scripting"],
+  "version": "1.3.0",
+  "description": "Persistent Side Panel with per-tab/conversation isolation, Live API auto-probing, and standalone LLM fingerprinting & ASR recommendation.",
+  "permissions": ["activeTab", "scripting", "storage", "sidePanel", "tabs"],
   "host_permissions": [
     "http://127.0.0.1:5000/*",
-    "http://localhost:5000/*"
+    "http://localhost:5000/*",
+    "http://localhost:11434/*",
+    "https://openrouter.ai/*"
   ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "LLM Chatbot Security Auditor"
+    "default_title": "Open LLM Chatbot Security Auditor (Side Panel)"
   }
 }
